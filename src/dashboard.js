@@ -384,6 +384,32 @@ export async function renderDashboard(appContainer) {
   closeHistoryModal.onclick = hideHistoryModal;
   doneHistoryBtn.onclick = hideHistoryModal;
 
+  // Cerrar modales al hacer clic sobre el fondo oscuro (backdrop)
+  petModal.addEventListener("click", (e) => {
+    if (e.target === petModal) hideModal();
+  });
+
+  vaccineModal.addEventListener("click", (e) => {
+    if (e.target === vaccineModal) hideVaccineModal();
+  });
+
+  historyModal.addEventListener("click", (e) => {
+    if (e.target === historyModal) hideHistoryModal();
+  });
+
+  // Cerrar el modal visible al presionar Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+
+    if (!vaccineModal.classList.contains("hidden")) {
+      hideVaccineModal();
+    } else if (!historyModal.classList.contains("hidden")) {
+      hideHistoryModal();
+    } else if (!petModal.classList.contains("hidden")) {
+      hideModal();
+    }
+  });
+
   addFromHistoryBtn.onclick = () => {
     hideHistoryModal();
     openCreateVaccineModal(currentPetId);
