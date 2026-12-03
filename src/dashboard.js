@@ -591,17 +591,46 @@ export async function renderDashboard(appContainer) {
     petsCounter.textContent = `Mostrando ${petsList.length} de ${allPets.length} pacientes`;
 
     if (petsList.length === 0) {
+      const hasSearchTerm = Boolean(searchInput && searchInput.value.trim());
+
       petsContainer.innerHTML = `
-        <div class="col-span-full text-center py-12 bg-[#F2F5F7] rounded-2xl border border-dashed border-slate-300">
+        <div class="col-span-full text-center py-12 bg-[#F2F5F7] rounded-2xl border border-dashed border-slate-300 px-4">
           <div class="w-10 h-10 rounded-2xl bg-white text-teal-700 border border-slate-200 flex items-center justify-center mx-auto">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
             </svg>
           </div>
-          <p class="text-xs font-bold text-slate-600 mt-2">No se encontraron pacientes</p>
-          <p class="text-[11px] text-slate-400">Intenta con otro término o registra una nueva mascota.</p>
+          <p class="text-xs font-bold text-slate-700 mt-2">
+            ${hasSearchTerm ? `No hay coincidencias para "${searchInput.value.trim()}"` : "No se encontraron pacientes"}
+          </p>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            ${hasSearchTerm ? "Revisa el nombre, tutor o número de microchip, o limpia el filtro." : "Intenta con otro término o registra una nueva mascota."}
+          </p>
+          ${
+            hasSearchTerm
+              ? `
+                <button 
+                  type="button" 
+                  id="emptyStateClearSearchBtn" 
+                  class="mt-3 inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold px-4 py-2 rounded-full border border-slate-200 shadow-sm transition-colors"
+                >
+                  <span>Limpiar búsqueda</span>
+                </button>
+              `
+              : ""
+          }
         </div>
       `;
+
+      const emptyClearBtn = document.getElementById("emptyStateClearSearchBtn");
+      if (emptyClearBtn) {
+        emptyClearBtn.onclick = () => {
+          searchInput.value = "";
+          applySearchFilter();
+          searchInput.focus();
+        };
+      }
+
       return;
     }
 
