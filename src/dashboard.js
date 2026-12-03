@@ -9,6 +9,15 @@ export async function renderDashboard(appContainer) {
   let editingRecordId = null;
   let allPets = [];
 
+  let currentPreviewObjectUrl = null;
+
+  const revokePreviewUrl = () => {
+    if (currentPreviewObjectUrl) {
+      URL.revokeObjectURL(currentPreviewObjectUrl);
+      currentPreviewObjectUrl = null;
+    }
+  };
+
   const speciesBackgrounds = {
     Perro:
       "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80",
@@ -329,11 +338,20 @@ export async function renderDashboard(appContainer) {
     return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`;
   };
 
+  // petPhotoInput.onchange = (e) => {
+  //   const file = e.target.files[0];
+  //   if (file) {
+  //     photoPreview.src = URL.createObjectURL(file);
+  //   }
+  // };
+
   petPhotoInput.onchange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      photoPreview.src = URL.createObjectURL(file);
-    }
+    if (!file) return;
+
+    revokePreviewUrl();
+    currentPreviewObjectUrl = URL.createObjectURL(file);
+    photoPreview.src = currentPreviewObjectUrl;
   };
 
   petSpeciesSelect.onchange = () => {
@@ -348,6 +366,7 @@ export async function renderDashboard(appContainer) {
     petModalTitle.textContent = "Registrar Paciente";
     savePetBtn.textContent = "Guardar Paciente y Generar QR";
     createPetForm.reset();
+    revokePreviewUrl();
     photoPreview.src = speciesBackgrounds.Perro;
     createPetForm.classList.remove("hidden");
     qrResult.classList.add("hidden");
@@ -358,6 +377,7 @@ export async function renderDashboard(appContainer) {
 
   const hideModal = () => {
     editingPetId = null;
+    revokePreviewUrl();
     petModal.classList.add("hidden");
     petModal.classList.remove("flex");
   };
