@@ -71,18 +71,30 @@ export async function renderDashboard(appContainer) {
               <p id="petsCounter" class="text-[11px] text-slate-400 mt-0.5"></p>
             </div>
             <div class="relative w-full sm:w-72">
-              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-                </svg>
-              </span>
-              <input 
-                type="text" 
-                id="searchInput" 
-                placeholder="Buscar mascota, tutor o microchip..." 
-                class="w-full pl-9 pr-3.5 py-2.5 rounded-full border border-slate-200 text-xs focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none bg-[#F2F5F7]/70 focus:bg-white transition-all"
-              />
-            </div>
+  <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+    </svg>
+  </span>
+  <input 
+    type="text" 
+    id="searchInput" 
+    placeholder="Buscar mascota, tutor o microchip..." 
+    aria-label="Buscar mascota, tutor o microchip"
+    class="w-full pl-9 pr-8 py-2.5 rounded-full border border-slate-200 text-xs focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none bg-[#F2F5F7]/70 focus:bg-white transition-all"
+  />
+  <button 
+    type="button" 
+    id="clearSearchBtn" 
+    aria-label="Limpiar búsqueda"
+    title="Limpiar búsqueda"
+    class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-700 transition-colors"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+</div>
           </div>
           
           <div id="petsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -281,6 +293,7 @@ export async function renderDashboard(appContainer) {
   const petsContainer = document.getElementById("petsContainer");
   const petsCounter = document.getElementById("petsCounter");
   const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
   const petModal = document.getElementById("petModal");
   const petModalTitle = document.getElementById("petModalTitle");
   const savePetBtn = document.getElementById("savePetBtn");
@@ -812,15 +825,35 @@ export async function renderDashboard(appContainer) {
     });
   }
 
-  searchInput.addEventListener("input", (e) => {
-    const term = e.target.value.toLowerCase().trim();
+  const applySearchFilter = () => {
+    const rawValue = searchInput.value;
+    const term = rawValue.toLowerCase().trim();
+
+    clearSearchBtn.classList.toggle("hidden", rawValue.length === 0);
+
     const filtered = allPets.filter(
       (pet) =>
         pet.name.toLowerCase().includes(term) ||
-        pet.ownerName.toLowerCase().includes(term) ||
+        (pet.ownerName || "").toLowerCase().includes(term) ||
         (pet.microchip && pet.microchip.toLowerCase().includes(term)),
     );
     renderPetCards(filtered);
+  };
+
+  searchInput.addEventListener("input", applySearchFilter);
+
+  clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    applySearchFilter();
+    searchInput.focus();
+  });
+
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && searchInput.value) {
+      e.stopPropagation();
+      searchInput.value = "";
+      applySearchFilter();
+    }
   });
 
   async function loadPets() {
