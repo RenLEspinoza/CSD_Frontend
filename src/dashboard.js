@@ -550,14 +550,27 @@ export async function renderDashboard(appContainer) {
         });
 
       // Eventos eliminar registro médico
+      // Eventos eliminar registro médico
       historyListContainer
         .querySelectorAll(".delete-record-btn")
         .forEach((btn) => {
           btn.onclick = async (e) => {
-            const recId = e.currentTarget.getAttribute("data-record-id");
-            const recTitle = e.currentTarget.getAttribute("data-record-title");
+            const button = e.currentTarget;
+            const recId = button.getAttribute("data-record-id");
+            const recTitle = button.getAttribute("data-record-title");
 
             if (!confirm(`¿Eliminar el registro "${recTitle}"?`)) return;
+
+            const rowContainer =
+              button.closest(".p-3\\.5") || button.parentElement;
+            const rowButtons = rowContainer
+              ? rowContainer.querySelectorAll("button")
+              : [button];
+
+            rowButtons.forEach((b) => {
+              b.disabled = true;
+              b.classList.add("opacity-50", "cursor-not-allowed");
+            });
 
             try {
               const res = await fetch(`${API_URL}/api/records/${recId}`, {
@@ -572,6 +585,10 @@ export async function renderDashboard(appContainer) {
               openPetHistoryModal(currentPetId);
             } catch (err) {
               alert(err.message);
+              rowButtons.forEach((b) => {
+                b.disabled = false;
+                b.classList.remove("opacity-50", "cursor-not-allowed");
+              });
             }
           };
         });
