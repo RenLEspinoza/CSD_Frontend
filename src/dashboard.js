@@ -931,6 +931,7 @@ export async function renderDashboard(appContainer) {
     const originalBtnText = savePetBtn.textContent;
     savePetBtn.disabled = true;
     savePetBtn.textContent = "Guardando...";
+    closeModal.disabled = true;
 
     const formData = new FormData();
     formData.append("name", document.getElementById("petName").value.trim());
@@ -988,6 +989,7 @@ export async function renderDashboard(appContainer) {
     } finally {
       savePetBtn.disabled = false;
       savePetBtn.textContent = originalBtnText;
+      closeModal.disabled = false;
     }
   };
 
@@ -999,6 +1001,7 @@ export async function renderDashboard(appContainer) {
     const originalBtnText = saveVaccineBtn.textContent;
     saveVaccineBtn.disabled = true;
     saveVaccineBtn.textContent = "Guardando...";
+    closeVaccineModal.disabled = true;
 
     const vaccineData = {
       petId: currentPetId,
@@ -1040,6 +1043,7 @@ export async function renderDashboard(appContainer) {
     } finally {
       saveVaccineBtn.disabled = false;
       saveVaccineBtn.textContent = originalBtnText;
+      closeVaccineModal.disabled = false;
     }
   };
 
