@@ -606,7 +606,7 @@ export async function renderDashboard(appContainer) {
             style="background-image: url('${bgImage}');"
           ></div>
 
-          <div class="relative z-10 flex-1 flex flex-col justify-between p-4 bg-white/75 backdrop-blur-[2px] group-hover:bg-white/65 transition-colors">
+          <div class="relative z-10 flex-1 flex flex-col justify-between p-4 bg-white/85 backdrop-blur-[2px] group-hover:bg-white/80 transition-colors">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="bg-white/95 text-teal-700 w-8 h-8 rounded-xl flex items-center justify-center shadow-sm border border-white">
@@ -671,12 +671,12 @@ export async function renderDashboard(appContainer) {
                 </div>
               </div>
 
-              ${pet.microchip ? `<p class="text-[10px] font-mono text-slate-700 mt-1 bg-white/75 inline-block px-2 py-0.5 rounded-md">Chip: ${pet.microchip}</p>` : ""}
+              ${pet.microchip ? `<p class="text-[10px] font-mono text-slate-800 mt-1 bg-white/90 inline-block px-2 py-0.5 rounded-md border border-slate-200/70">Chip: ${pet.microchip}</p>` : ""}
 
-              <div class="mt-3 pt-2.5 border-t border-slate-900/10 text-xs">
-                <p class="text-slate-700 font-medium">Tutor: <span class="font-bold text-slate-900">${pet.ownerName || "Sin tutor"}</span></p>
-                <p class="text-slate-600 text-[11px] font-medium">${pet.ownerPhone ? pet.ownerPhone : "Teléfono no registrado"}</p>
-              </div>
+<div class="mt-3 pt-2.5 border-t border-slate-900/15 text-xs">
+  <p class="text-slate-800 font-medium">Tutor: <span class="font-bold text-slate-950">${pet.ownerName || "Sin tutor"}</span></p>
+  <p class="text-slate-700 text-[11px] font-medium">${pet.ownerPhone ? pet.ownerPhone : "Teléfono no registrado"}</p>
+</div>
             </div>
             
             <div class="mt-4 grid grid-cols-2 gap-1.5">
