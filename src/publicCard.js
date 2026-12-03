@@ -334,9 +334,30 @@ export async function renderPublicCard(appContainer, publicId) {
     if (copyChipBtn) {
       copyChipBtn.onclick = async () => {
         const chip = copyChipBtn.getAttribute("data-chip");
-        await navigator.clipboard.writeText(chip);
+        if (!chip) return;
+
         const originalHTML = copyChipBtn.innerHTML;
-        copyChipBtn.innerHTML = `<span class="inline-flex items-center gap-1 text-teal-700">¡Copiado! <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>`;
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(chip);
+          } else {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = chip;
+            tempInput.setAttribute("readonly", "");
+            tempInput.style.position = "absolute";
+            tempInput.style.left = "-9999px";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+          }
+
+          copyChipBtn.innerHTML = `<span class="inline-flex items-center gap-1 text-teal-700">¡Copiado! <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>`;
+        } catch (err) {
+          copyChipBtn.innerHTML = `<span class="inline-flex items-center gap-1 text-amber-700">No se pudo copiar</span>`;
+        }
+
         setTimeout(() => {
           copyChipBtn.innerHTML = originalHTML;
         }, 1500);
