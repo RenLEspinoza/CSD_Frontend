@@ -209,22 +209,24 @@ export async function renderPublicCard(appContainer, publicId) {
               </div>
 
              <!-- Bloque Tutor Responsable -->
-        <div class="bg-teal-50/75 rounded-2xl p-4 border border-teal-200/70 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-[10px] font-bold uppercase text-teal-800 tracking-wider">Tutor Responsable</p>
-              <p class="text-sm font-extrabold text-slate-800 mt-0.5">${pet.ownerName || "Sin tutor asignado"}</p>
-              <p class="text-xs font-mono text-slate-600">${hasPhone ? rawPhone : "Sin teléfono registrado"}</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
+              <div class="bg-teal-50/75 rounded-2xl p-4 border border-teal-200/70 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] font-bold uppercase text-teal-800 tracking-wider">Tutor Responsable</p>
+                    <p class="text-sm font-extrabold text-slate-800 mt-0.5">${pet.ownerName || "Sin tutor asignado"}</p>
+                    <p class="text-xs font-mono text-slate-600">${hasPhone ? rawPhone : "Sin teléfono registrado"}</p>
+                  </div>
+                  <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                  </div>
+                </div>
+
+                ${contactActionsHtml}
+              </div>
             </div>
           </div>
-
-          ${contactActionsHtml}
-        </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-0.5">
                   <a 
