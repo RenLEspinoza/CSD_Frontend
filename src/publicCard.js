@@ -72,6 +72,53 @@ export async function renderPublicCard(appContainer, publicId) {
       ? `https://wa.me/${cleanPhone}?text=${waMessage}`
       : "#";
 
+    const rawPhone = (pet.ownerPhone || "").trim();
+    const hasPhone = cleanPhone.length > 0 && rawPhone.length > 0;
+
+    const contactActionsHtml = hasPhone
+      ? `
+    <div class="grid grid-cols-2 gap-2 pt-0.5">
+      <a 
+        href="tel:${rawPhone}" 
+        class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        <span>Llamar</span>
+      </a>
+      <a 
+        href="${waUrl}" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  `
+      : `
+    <div class="grid grid-cols-2 gap-2 pt-0.5">
+      <button 
+        type="button" 
+        disabled 
+        class="bg-slate-200/80 text-slate-400 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-not-allowed"
+      >
+        <span>Sin teléfono</span>
+      </button>
+      <button 
+        type="button" 
+        disabled 
+        class="bg-slate-200/80 text-slate-400 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-not-allowed"
+      >
+        <span>No disponible</span>
+      </button>
+    </div>
+  `;
+
     const sortedRecords = [...records].sort(
       (a, b) => new Date(b.dateApplied) - new Date(a.dateApplied),
     );
@@ -161,20 +208,23 @@ export async function renderPublicCard(appContainer, publicId) {
                 </div>
               </div>
 
-              <!-- Bloque Tutor Responsable -->
-              <div class="bg-teal-50/75 rounded-2xl p-4 border border-teal-200/70 space-y-3">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="text-[10px] font-bold uppercase text-teal-800 tracking-wider">Tutor Responsable</p>
-                    <p class="text-sm font-extrabold text-slate-800 mt-0.5">${pet.ownerName}</p>
-                    <p class="text-xs font-mono text-slate-600">${pet.ownerPhone}</p>
-                  </div>
-                  <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  </div>
-                </div>
+             <!-- Bloque Tutor Responsable -->
+        <div class="bg-teal-50/75 rounded-2xl p-4 border border-teal-200/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase text-teal-800 tracking-wider">Tutor Responsable</p>
+              <p class="text-sm font-extrabold text-slate-800 mt-0.5">${pet.ownerName || "Sin tutor asignado"}</p>
+              <p class="text-xs font-mono text-slate-600">${hasPhone ? rawPhone : "Sin teléfono registrado"}</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
+          </div>
+
+          ${contactActionsHtml}
+        </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-0.5">
                   <a 

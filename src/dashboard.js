@@ -147,9 +147,9 @@ export async function renderDashboard(appContainer) {
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Teléfono Tutor *</label>
-            <input type="text" id="ownerPhone" required placeholder="+56912345678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none" />
-          </div>
+  <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Teléfono Tutor</label>
+  <input type="text" id="ownerPhone" placeholder="+56912345678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none" />
+</div>
 
           <div id="formError" class="hidden p-2.5 bg-red-50 text-red-600 text-xs rounded-xl border border-red-100 text-center"></div>
 
@@ -644,9 +644,9 @@ export async function renderDashboard(appContainer) {
               ${pet.microchip ? `<p class="text-[10px] font-mono text-slate-700 mt-1 bg-white/75 inline-block px-2 py-0.5 rounded-md">Chip: ${pet.microchip}</p>` : ""}
 
               <div class="mt-3 pt-2.5 border-t border-slate-900/10 text-xs">
-                <p class="text-slate-700 font-medium">Tutor: <span class="font-bold text-slate-900">${pet.ownerName}</span></p>
-                <p class="text-slate-600 text-[11px] font-medium">${pet.ownerPhone}</p>
-              </div>
+  <p class="text-slate-700 font-medium">Tutor: <span class="font-bold text-slate-900">${pet.ownerName || "Sin tutor"}</span></p>
+  <p class="text-slate-600 text-[11px] font-medium">${pet.ownerPhone ? pet.ownerPhone : "Teléfono no registrado"}</p>
+</div>
             </div>
             
             <div class="mt-4 grid grid-cols-2 gap-1.5">
@@ -815,6 +815,10 @@ export async function renderDashboard(appContainer) {
     e.preventDefault();
     formError.classList.add("hidden");
 
+    const originalBtnText = savePetBtn.textContent;
+    savePetBtn.disabled = true;
+    savePetBtn.textContent = "Guardando...";
+
     const formData = new FormData();
     formData.append("name", document.getElementById("petName").value.trim());
     formData.append("species", document.getElementById("petSpecies").value);
@@ -868,6 +872,9 @@ export async function renderDashboard(appContainer) {
     } catch (err) {
       formError.textContent = err.message;
       formError.classList.remove("hidden");
+    } finally {
+      savePetBtn.disabled = false;
+      savePetBtn.textContent = originalBtnText;
     }
   };
 
@@ -875,6 +882,10 @@ export async function renderDashboard(appContainer) {
   createVaccineForm.onsubmit = async (e) => {
     e.preventDefault();
     vaccineError.classList.add("hidden");
+
+    const originalBtnText = saveVaccineBtn.textContent;
+    saveVaccineBtn.disabled = true;
+    saveVaccineBtn.textContent = "Guardando...";
 
     const vaccineData = {
       petId: currentPetId,
@@ -913,6 +924,9 @@ export async function renderDashboard(appContainer) {
     } catch (err) {
       vaccineError.textContent = err.message;
       vaccineError.classList.remove("hidden");
+    } finally {
+      saveVaccineBtn.disabled = false;
+      saveVaccineBtn.textContent = originalBtnText;
     }
   };
 
