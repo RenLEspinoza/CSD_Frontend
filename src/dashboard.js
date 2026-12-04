@@ -7,6 +7,8 @@ export async function renderDashboard(appContainer) {
   let currentPetId = null;
   let editingPetId = null;
   let editingRecordId = null;
+  let isSubmittingPet = false;
+  let isSubmittingVaccine = false;
   let allPets = [];
 
   let currentPreviewObjectUrl = null;
@@ -389,6 +391,7 @@ export async function renderDashboard(appContainer) {
   };
 
   const hideModal = () => {
+    if (isSubmittingPet) return;
     editingPetId = null;
     revokePreviewUrl();
     petModal.classList.add("hidden");
@@ -402,6 +405,7 @@ export async function renderDashboard(appContainer) {
   };
 
   const hideVaccineModal = () => {
+    if (isSubmittingVaccine) return;
     editingRecordId = null;
     vaccineModal.classList.add("hidden");
     vaccineModal.classList.remove("flex");
@@ -932,6 +936,7 @@ export async function renderDashboard(appContainer) {
     savePetBtn.disabled = true;
     savePetBtn.textContent = "Guardando...";
     closeModal.disabled = true;
+    isSubmittingPet = true;
 
     const formData = new FormData();
     formData.append("name", document.getElementById("petName").value.trim());
@@ -990,6 +995,7 @@ export async function renderDashboard(appContainer) {
       savePetBtn.disabled = false;
       savePetBtn.textContent = originalBtnText;
       closeModal.disabled = false;
+      isSubmittingPet = false;
     }
   };
 
@@ -1002,6 +1008,7 @@ export async function renderDashboard(appContainer) {
     saveVaccineBtn.disabled = true;
     saveVaccineBtn.textContent = "Guardando...";
     closeVaccineModal.disabled = true;
+    isSubmittingVaccine = true;
 
     const vaccineData = {
       petId: currentPetId,
@@ -1044,6 +1051,7 @@ export async function renderDashboard(appContainer) {
       saveVaccineBtn.disabled = false;
       saveVaccineBtn.textContent = originalBtnText;
       closeVaccineModal.disabled = false;
+      isSubmittingVaccine = false;
     }
   };
 
