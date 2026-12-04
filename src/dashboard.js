@@ -108,7 +108,7 @@ export async function renderDashboard(appContainer) {
     </div>
 
     <!-- Modal 1: Crear / Editar Mascota -->
-    <div id="petModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div id="petModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-40">
       <div class="bg-white rounded-[2rem] p-6 max-w-md w-full shadow-2xl border border-slate-200/80 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
           <h3 id="petModalTitle" class="text-lg font-black text-slate-900">Registrar Paciente</h3>
