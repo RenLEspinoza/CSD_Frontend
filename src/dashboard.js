@@ -227,8 +227,9 @@ export async function renderDashboard(appContainer) {
             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Tipo de Registro *</label>
             <select id="vacType" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-teal-600 focus:border-transparent outline-none bg-white">
               <option value="Vacuna">Vacuna</option>
-              <option value="Procedimiento">Procedimiento / Desparasitación</option>
-              <option value="Control">Control Clínico</option>
+              <option value="Desparasitación">Desparasitación</option>
+              <option value="Consulta">Consulta</option>
+              <option value="Examen">Examen</option>
             </select>
           </div>
 
