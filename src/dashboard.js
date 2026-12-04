@@ -464,6 +464,20 @@ export async function renderDashboard(appContainer) {
     vaccineModal.classList.add("flex");
   }
 
+  const refreshPetsAndHistory = async (petId) => {
+    try {
+      await loadPets();
+      if (petId) {
+        openPetHistoryModal(petId);
+      }
+    } catch (refreshErr) {
+      console.error("Error refrescando historial:", refreshErr);
+      alert(
+        "El cambio se guardó, pero no se pudo actualizar la vista automáticamente. Recarga la página para ver los datos al día.",
+      );
+    }
+  };
+
   function openPetHistoryModal(petId) {
     currentPetId = petId;
     const pet = allPets.find((p) => String(p.id) === String(petId));
@@ -585,8 +599,7 @@ export async function renderDashboard(appContainer) {
               if (!res.ok)
                 throw new Error(data.message || "Error al eliminar registro");
 
-              await loadPets();
-              openPetHistoryModal(currentPetId);
+              await refreshPetsAndHistory(currentPetId);
             } catch (err) {
               alert(err.message);
               rowButtons.forEach((b) => {
@@ -1040,10 +1053,7 @@ export async function renderDashboard(appContainer) {
         throw new Error(data.message || "Error al guardar el registro médico");
 
       hideVaccineModal();
-      await loadPets();
-      if (isEditingRec) {
-        openPetHistoryModal(currentPetId);
-      }
+      await refreshPetsAndHistory(currentPetId);
     } catch (err) {
       vaccineError.textContent = err.message;
       vaccineError.classList.remove("hidden");
