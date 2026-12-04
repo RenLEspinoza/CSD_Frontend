@@ -569,7 +569,6 @@ export async function renderDashboard(appContainer) {
         });
 
       // Eventos eliminar registro médico
-      // Eventos eliminar registro médico
       historyListContainer
         .querySelectorAll(".delete-record-btn")
         .forEach((btn) => {
