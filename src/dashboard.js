@@ -204,7 +204,7 @@ export async function renderDashboard(appContainer) {
     </div>
 
     <!-- Modal 2: Crear / Editar Registro Médico -->
-    <div id="vaccineModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-60">
+    <div id="vaccineModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
       <div class="bg-white rounded-[2rem] p-6 max-w-md w-full shadow-2xl border border-slate-200/80">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
           <div class="flex items-center gap-2">
@@ -264,7 +264,7 @@ export async function renderDashboard(appContainer) {
     </div>
 
     <!-- Modal 3: Ver, Editar o Eliminar Historial Médico de un Paciente -->
-    <div id="historyModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div id="historyModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
       <div class="bg-white rounded-[2rem] p-6 max-w-lg w-full shadow-2xl border border-slate-200/80 max-h-[88vh] flex flex-col">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
           <div>
@@ -415,6 +415,7 @@ export async function renderDashboard(appContainer) {
   closeVaccineModal.onclick = hideVaccineModal;
 
   const hideHistoryModal = () => {
+    hideVaccineModal(true);
     historyModal.classList.add("hidden");
     historyModal.classList.remove("flex");
   };
