@@ -204,7 +204,7 @@ export async function renderDashboard(appContainer) {
     </div>
 
     <!-- Modal 2: Crear / Editar Registro Médico -->
-    <div id="vaccineModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div id="vaccineModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-60">
       <div class="bg-white rounded-[2rem] p-6 max-w-md w-full shadow-2xl border border-slate-200/80">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
           <div class="flex items-center gap-2">
@@ -405,8 +405,8 @@ export async function renderDashboard(appContainer) {
     loadPets();
   };
 
-  const hideVaccineModal = () => {
-    if (isSubmittingVaccine) return;
+  const hideVaccineModal = (force = false) => {
+    if (isSubmittingVaccine && !force) return;
     editingRecordId = null;
     vaccineModal.classList.add("hidden");
     vaccineModal.classList.remove("flex");
@@ -1052,7 +1052,8 @@ export async function renderDashboard(appContainer) {
       if (!res.ok)
         throw new Error(data.message || "Error al guardar el registro médico");
 
-      hideVaccineModal();
+      hideVaccineModal(true);
+      createVaccineForm.reset();
       await refreshPetsAndHistory(currentPetId);
     } catch (err) {
       vaccineError.textContent = err.message;
