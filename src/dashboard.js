@@ -328,6 +328,7 @@ export async function renderDashboard(appContainer) {
 
   const todayStr = new Date().toISOString().split("T")[0];
 
+  // Funcion auxiliar para obtener la URL de la foto del paciente, ya sea desde un enlace externo o desde el servidor
   const resolvePetPhoto = (pet) => {
     if (pet.photoUrl) {
       return pet.photoUrl.startsWith("http")
@@ -337,6 +338,7 @@ export async function renderDashboard(appContainer) {
     return speciesBackgrounds[pet.species] || speciesBackgrounds.Otro;
   };
 
+  // Función auxiliar para formatear fechas en formato corto (dd/mmm/yyyy)
   const formatDateShort = (dateStr) => {
     if (!dateStr) return "";
     return new Date(dateStr).toLocaleDateString("es-CL", {
@@ -347,19 +349,13 @@ export async function renderDashboard(appContainer) {
     });
   };
 
+  // Función auxiliar para obtener el ícono SVG correspondiente a la especie de la mascota
   const getSpeciesIconSvg = (species) => {
     if (species === "Ave") {
       return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>`;
     }
     return `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`;
   };
-
-  // petPhotoInput.onchange = (e) => {
-  //   const file = e.target.files[0];
-  //   if (file) {
-  //     photoPreview.src = URL.createObjectURL(file);
-  //   }
-  // };
 
   petPhotoInput.onchange = (e) => {
     const file = e.target.files[0];
@@ -377,6 +373,7 @@ export async function renderDashboard(appContainer) {
     }
   };
 
+  // Abrir modal de registro de mascota
   openRegisterModal.onclick = () => {
     editingPetId = null;
     petModalTitle.textContent = "Registrar Paciente";
@@ -391,6 +388,7 @@ export async function renderDashboard(appContainer) {
     petModal.classList.add("flex");
   };
 
+  // Cerrar modal de registro de mascota
   const hideModal = () => {
     if (isSubmittingPet) return;
     editingPetId = null;
@@ -405,6 +403,7 @@ export async function renderDashboard(appContainer) {
     loadPets();
   };
 
+  // Cerrar modal de registro médico
   const hideVaccineModal = (force = false) => {
     if (isSubmittingVaccine && !force) return;
     editingRecordId = null;
@@ -454,6 +453,7 @@ export async function renderDashboard(appContainer) {
     openCreateVaccineModal(currentPetId);
   };
 
+  // Abrir modal de registro médico
   function openCreateVaccineModal(petId) {
     currentPetId = petId;
     editingRecordId = null;
@@ -480,6 +480,7 @@ export async function renderDashboard(appContainer) {
     }
   };
 
+  // Abrir modal de historial médico
   function openPetHistoryModal(petId) {
     currentPetId = petId;
     const pet = allPets.find((p) => String(p.id) === String(petId));
@@ -622,6 +623,7 @@ export async function renderDashboard(appContainer) {
     window.location.href = "/?view=login";
   };
 
+  // Renderizar tarjetas de pacientes (mascotas) en el dashboard
   function renderPetCards(petsList) {
     petsCounter.textContent = `Mostrando ${petsList.length} de ${allPets.length} pacientes`;
 
@@ -889,6 +891,7 @@ export async function renderDashboard(appContainer) {
     });
   }
 
+  // Filtrar pacientes (mascotas) por búsqueda
   const applySearchFilter = () => {
     const rawValue = searchInput.value;
     const term = rawValue.toLowerCase().trim();
@@ -942,6 +945,7 @@ export async function renderDashboard(appContainer) {
     }
   }
 
+  // Submit Mascota (Crear o Editar según editingPetId)
   createPetForm.onsubmit = async (e) => {
     e.preventDefault();
     formError.classList.add("hidden");
